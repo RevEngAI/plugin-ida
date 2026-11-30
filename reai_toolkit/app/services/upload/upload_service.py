@@ -127,7 +127,7 @@ class UploadService(IThreadService):
                 logger.info("Uploaded debug file")
             else:
                 logger.error(
-                    f"RevEng.AI: Failed to upload binary file: {upload_response.error_message}"
+                    f"Failed to upload binary file: {upload_response.error_message}"
                 )
                 self.call_callback(generic_return=upload_response)
 
@@ -228,7 +228,7 @@ class UploadService(IThreadService):
             )
 
         logger.info(
-            f"RevEng.AI: Collected {len(symbols.function_boundaries)} functions from IDA"
+            f"Collected {len(symbols.function_boundaries)} functions from IDA"
         )
         logger.info(f"Base address: 0x{symbols.base_address:X}")
 
@@ -258,7 +258,7 @@ class UploadService(IThreadService):
                 self.netstore_service.put_binary_id(data.binary_id)
 
                 logger.info(
-                    f"RevEng.AI: Analysis started successfully. Analysis ID: {data.analysis_id}, Binary ID: {data.binary_id}"
+                    f"Analysis started successfully. Analysis ID: {data.analysis_id}, Binary ID: {data.binary_id}"
                 )
 
         return response

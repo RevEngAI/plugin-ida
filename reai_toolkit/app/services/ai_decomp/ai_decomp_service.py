@@ -463,7 +463,7 @@ class AiDecompService(IThreadService):
             return None, _format_api_error(e)
         except Exception as e:
             logger.error(
-                f"RevEng.AI: failed to parse AI decompilation response for function {function_id}: {e}"
+                f"failed to parse AI decompilation response for function {function_id}: {e}"
             )
             return None, f"Unexpected error fetching AI decompilation: {e}"
 
@@ -618,17 +618,17 @@ class AiDecompService(IThreadService):
                         pass
         except (ApiException, urllib3.exceptions.HTTPError, OSError) as e:
             logger.debug(
-                f"RevEng.AI: AI decompilation stream for function {function_id} ended: {e}"
+                f"AI decompilation stream for function {function_id} ended: {e}"
             )
         except Exception as e:
             logger.debug(
-                f"RevEng.AI: AI decompilation stream for function {function_id} failed: {e}"
+                f"AI decompilation stream for function {function_id} failed: {e}"
             )
 
         if state.is_terminal:
             return state
         logger.debug(
-            f"RevEng.AI: AI decompilation stream for function {function_id} "
+            f"AI decompilation stream for function {function_id} "
             "ended before a terminal event; falling back to polling"
         )
         return None
@@ -975,7 +975,7 @@ class AiDecompService(IThreadService):
         data, err = self._fetch_line_attributions(function_id)
         if data is None:
             logger.debug(
-                f"RevEng.AI: no line attributions for function {function_id}: {err}"
+                f"no line attributions for function {function_id}: {err}"
             )
             return
 
@@ -993,7 +993,7 @@ class AiDecompService(IThreadService):
         blocks, blocks_err = self._fetch_blocks(function_id)
         if blocks is None:
             logger.debug(
-                f"RevEng.AI: no disassembly blocks for function {function_id}: {blocks_err}"
+                f"no disassembly blocks for function {function_id}: {blocks_err}"
             )
             return
 
@@ -1019,7 +1019,7 @@ class AiDecompService(IThreadService):
                 return False, status_err or f"{label} status fetch returned nothing."
 
             logger.debug(
-                f"RevEng.AI: {label} progress for function id {function_id}: {progress.status}"
+                f"{label} progress for function id {function_id}: {progress.status}"
             )
 
             self._safe_dispatch(stop_event, on_progress, progress)

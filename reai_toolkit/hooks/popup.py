@@ -172,7 +172,7 @@ def build_hooks(coordinator: Coordinator):
                     widget, popup_handle, chat_action, "RevEng.AI/", 0
                 )
         except Exception as e:
-            logger.error(f"[RevEng.AI] attach_action_to_popup error: {e}")
+            logger.error(f"attach_action_to_popup error: {e}")
 
     class Hooks(kw.UI_Hooks):
         def finish_populating_widget_popup(self, widget, popup_handle) -> None:

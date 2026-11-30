@@ -100,7 +100,7 @@ class AuthService:
                     and len(error_response.errors) > 0
                 ):
                     logger.error(
-                        f"RevEng.AI: Authentication failed. API Exception: {error_response.errors[0].code}: {error_response.errors[0].message}"
+                        f"Authentication failed. API Exception: {error_response.errors[0].code}: {error_response.errors[0].message}"
                     )
                     return (
                         False,
@@ -108,7 +108,7 @@ class AuthService:
                     )
                 else:
                     logger.error(
-                        f"RevEng.AI: Authentication failed. API Exception: {e}"
+                        f"Authentication failed. API Exception: {e}"
                     )
                     return False, f"API Exception: {e}"
 
@@ -157,7 +157,7 @@ class AuthService:
             response = IAMUsersApi(api_client).get_me_without_preload_content()
             if response.status != 200:
                 logger.error(
-                    f"RevEng.AI: Failed to fetch current user: HTTP {response.status}"
+                    f"Failed to fetch current user: HTTP {response.status}"
                 )
                 return None
             return User.model_construct(**json.loads(response.data))

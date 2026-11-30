@@ -183,7 +183,7 @@ class RenameService(IThreadService):
                 )
             except ApiException as e:
                 logger.error(
-                    f"RevEng.AI: failed to rename {len(function_rename_list)} function(s) "
+                    f"failed to rename {len(function_rename_list)} function(s) "
                     f"remotely: HTTP {e.status} {e.reason}"
                 )
                 return RemoteRenameOutcome(
@@ -207,7 +207,7 @@ class RenameService(IThreadService):
                 continue
             if getattr(outcome, "server_error", False):
                 logger.error(
-                    f"RevEng.AI: abandoning the push of {len(renames) - pushed} name(s); "
+                    f"abandoning the push of {len(renames) - pushed} name(s); "
                     "the platform failed to process the request"
                 )
                 break

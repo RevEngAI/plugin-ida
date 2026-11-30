@@ -83,7 +83,7 @@ class AnalysisStatusService(IThreadService):
                 logs: GetAnalysisLogsOutputBody | None
                 if get_logs_response.success and (logs := get_logs_response.data):
                     for entry in (logs.entries or []):
-                        logger.debug(f"RevEng.AI Remote Analysis - {entry.text}")
+                        logger.debug(f"Remote Analysis - {entry.text}")
 
                 if get_status_response.data and (status := get_status_response.data.status):
                     logger.info(f"Status - {status}")

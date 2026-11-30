@@ -253,7 +253,7 @@ class AnalysisSyncService(IThreadService):
                 response.data.pushed_name_count = pushed
             if pushed < len(name_pushbacks):
                 logger.warning(
-                    f"RevEng.AI: pushed {pushed}/{len(name_pushbacks)} corrected name(s); "
+                    f"pushed {pushed}/{len(name_pushbacks)} corrected name(s); "
                     f"{len(name_pushbacks) - pushed} rejected (functions not editable on the platform)"
                 )
 

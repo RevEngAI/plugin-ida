@@ -122,7 +122,7 @@ class VariableSyncService(IThreadService):
         signature = self._build_signature(analysis_id, func_addr)
         if signature is None:
             logger.debug(
-                f"RevEng.AI: could not build a signature for function {function_id}; skipping push"
+                f"could not build a signature for function {function_id}; skipping push"
             )
             return
 
@@ -216,7 +216,7 @@ class VariableSyncService(IThreadService):
                 )
         except NotFoundException:
             logger.debug(
-                f"RevEng.AI: no extracted signature for function {function_id}; nothing to edit"
+                f"no extracted signature for function {function_id}; nothing to edit"
             )
             return False
         return True
@@ -250,7 +250,7 @@ class VariableSyncService(IThreadService):
                     updated += 1
             except ApiException as e:
                 logger.warning(
-                    f"RevEng.AI: type push for function {function_id} failed: HTTP {e.status} {e.reason}"
+                    f"type push for function {function_id} failed: HTTP {e.status} {e.reason}"
                 )
 
         return updated
