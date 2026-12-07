@@ -32,6 +32,7 @@ from PySide6.QtWidgets import (
     QPushButton,
     QSizePolicy,
     QSpacerItem,
+    QSpinBox,
     QStackedWidget,
     QTableWidget,
     QTableWidgetItem,
@@ -332,6 +333,19 @@ class Ui_MatchingPanel(object):
 
         self.advancedGrid.addWidget(self.chkUserDebugSymbols, 2, 3, 1, 1)
 
+        self.lblMatches = QLabel(self.groupFilters)
+        self.lblMatches.setObjectName("lblMatches")
+
+        self.advancedGrid.addWidget(self.lblMatches, 2, 0, 1, 1)
+
+        self.spinMatches = QSpinBox(self.groupFilters)
+        self.spinMatches.setObjectName("spinMatches")
+        self.spinMatches.setMinimum(1)
+        self.spinMatches.setMaximum(30)
+        self.spinMatches.setValue(10)
+
+        self.advancedGrid.addWidget(self.spinMatches, 2, 1, 1, 1)
+
         self.filtersRow = QHBoxLayout()
         self.filtersRow.setObjectName("filtersRow")
         self.btnResetFilters = QPushButton(self.groupFilters)
@@ -345,7 +359,7 @@ class Ui_MatchingPanel(object):
 
         self.filtersRow.addItem(self.filtersSpacer)
 
-        self.advancedGrid.addLayout(self.filtersRow, 2, 0, 1, 2)
+        self.advancedGrid.addLayout(self.filtersRow, 3, 0, 1, 2)
 
         self.groupSelectLayout.addWidget(self.groupFilters)
 
@@ -631,6 +645,9 @@ class Ui_MatchingPanel(object):
         )
         self.spinConfidence.setSuffix(
             QCoreApplication.translate("MatchingPanel", " %", None)
+        )
+        self.lblMatches.setText(
+            QCoreApplication.translate("MatchingPanel", "Matches", None)
         )
         self.lblDebugSymbols.setText(
             QCoreApplication.translate("MatchingPanel", "Debug Symbols", None)

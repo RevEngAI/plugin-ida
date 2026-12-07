@@ -146,6 +146,8 @@ class MatchingDialog(DialogBase):
         self._valid_functions: list[ValidFunction] = valid_functions
         if len(self._valid_functions) == 1:
             self.single_function_id = self._valid_functions[0].function_id
+        self.ui.lblMatches.setVisible(self.single_function_id is not None)
+        self.ui.spinMatches.setVisible(self.single_function_id is not None)
         self._selected_functions: set = set()  # Set of function IDs
         self._initFunctionTable()
         self._update_functions_table()
@@ -703,6 +705,7 @@ class MatchingDialog(DialogBase):
             collection_ids=list(self._selected_collections.keys()) or None,
             user_debug_only=True if self.ui.chkUserDebugSymbols.isChecked() else None,
             debug_all=True if self.ui.chkDebugSymbols.isChecked() else None,
+            results_per_function=self.ui.spinMatches.value(),
         )
 
         logger.debug(f"[AnnDialog] Starting function matching with args: {gen_kwargs}")
@@ -819,6 +822,7 @@ class MatchingDialog(DialogBase):
         self.ui.editCollections.clear()
         self.ui.editBinaries.clear()
         self.ui.spinConfidence.setValue(85)
+        self.ui.spinMatches.setValue(10)
         self.ui.chkDebugSymbols.setChecked(False)
         self.ui.chkUserDebugSymbols.setChecked(False)
         self.show_select_page()

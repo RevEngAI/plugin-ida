@@ -164,6 +164,38 @@ def test_perform_matching_uses_nns_10_for_single_function(service, core_api):
     assert body.results_per_function == 10
 
 
+def test_perform_matching_uses_results_per_function_for_single_function(
+    service, core_api
+):
+    core_api.get_functions_matching_status.return_value = _status()
+    core_api.get_functions_matches.return_value = _matches([_match(1)])
+
+    list(
+        service.perform_matching(
+            [1], analysis_func_count=10, min_similarity=90, results_per_function=25
+        )
+    )
+
+    body = core_api.start_functions_matching.call_args.args[0]
+    assert body.results_per_function == 25
+
+
+def test_perform_matching_ignores_results_per_function_for_multiple_functions(
+    service, core_api
+):
+    core_api.get_functions_matching_status.return_value = _status()
+    core_api.get_functions_matches.return_value = _matches([_match(1)])
+
+    list(
+        service.perform_matching(
+            [1, 2], analysis_func_count=10, min_similarity=90, results_per_function=25
+        )
+    )
+
+    body = core_api.start_functions_matching.call_args.args[0]
+    assert body.results_per_function == 1
+
+
 def test_perform_matching_debug_all_sets_system_and_user(service, core_api):
     core_api.get_functions_matching_status.return_value = _status()
     core_api.get_functions_matches.return_value = _matches([])
