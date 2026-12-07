@@ -270,8 +270,9 @@ class MatchingService(IThreadService):
         collection_ids: Optional[List[int]] = None,
         user_debug_only: bool = False,
         debug_all: bool = False,
+        results_per_function: int = 10,
     ) -> Generator[MatchEvent, None, None]:
-        nns = 1 if len(function_ids) > 1 else 10
+        nns = 1 if len(function_ids) > 1 else results_per_function
         debug_types = self._debug_types(user_debug_only, debug_all)
 
         total = 100
