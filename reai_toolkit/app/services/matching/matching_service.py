@@ -204,11 +204,11 @@ class MatchingService(IThreadService):
     _POLL_TIMEOUT: float = 1200.0
 
     @staticmethod
-    def _debug_types(user_debug_only: bool, debug_all: bool) -> Optional[List[str]]:
-        if user_debug_only:
-            return ["USER"]
-        if debug_all:
-            return ["USER", "SYSTEM"]
+    def _debug_types(debug: bool, include_user_debug: bool) -> Optional[List[str]]:
+        if include_user_debug:
+            return ["SYSTEM", "USER"]
+        if debug:
+            return ["SYSTEM"]
         return None
 
     @staticmethod
@@ -232,9 +232,9 @@ class MatchingService(IThreadService):
         binary_ids: Optional[List[int]],
         collection_ids: Optional[List[int]],
         debug_types: Optional[List[str]],
-    ) -> None:
+    ) -> str:
         with self.yield_api_client(sdk_config=self.sdk_config) as api_client:
-            FunctionsCoreApi(api_client).start_functions_matching(
+            return FunctionsCoreApi(api_client).start_functions_matching(
                 StartMatchingForFunctionsInputBody(
                     function_ids=function_ids,
                     min_similarity=min_similarity,
@@ -243,22 +243,23 @@ class MatchingService(IThreadService):
                         binary_ids=binary_ids,
                         collection_ids=collection_ids,
                         debug_types=debug_types,
+                        # Multi-platform models filter on debug/include_user_debug
+                        debug=True if debug_types else None,
+                        include_user_debug="USER" in debug_types if debug_types else None,
                     ),
                 )
-            )
+            ).match_id
 
-    def _matching_status(
-        self, function_ids: List[int]
-    ) -> GetMatchesStatusOutputBody:
+    def _matching_status(self, match_id: str) -> GetMatchesStatusOutputBody:
         with self.yield_api_client(sdk_config=self.sdk_config) as api_client:
             return FunctionsCoreApi(api_client).get_functions_matching_status(
-                function_ids=function_ids
+                match_id=match_id
             )
 
-    def _get_matches(self, function_ids: List[int]) -> GetMatchesOutputBody:
+    def _get_matches(self, match_id: str) -> GetMatchesOutputBody:
         with self.yield_api_client(sdk_config=self.sdk_config) as api_client:
             return FunctionsCoreApi(api_client).get_functions_matches(
-                function_ids=function_ids
+                match_id=match_id
             )
 
     def perform_matching(
@@ -268,19 +269,19 @@ class MatchingService(IThreadService):
         min_similarity: int,
         binary_ids: Optional[List[int]] = None,
         collection_ids: Optional[List[int]] = None,
-        user_debug_only: bool = False,
-        debug_all: bool = False,
+        debug: bool = False,
+        include_user_debug: bool = False,
         results_per_function: int = 10,
     ) -> Generator[MatchEvent, None, None]:
         nns = 1 if len(function_ids) > 1 else results_per_function
-        debug_types = self._debug_types(user_debug_only, debug_all)
+        debug_types = self._debug_types(debug, include_user_debug)
 
         total = 100
         errors: List[str] = []
 
         yield StartEvent(total=total)
 
-        start: GenericApiReturn[None] = self.api_request_returning(
+        start: GenericApiReturn[str] = self.api_request_returning(
             lambda: self._start_matching(
                 function_ids=function_ids,
                 min_similarity=min_similarity,
@@ -309,7 +310,7 @@ class MatchingService(IThreadService):
         while elapsed < self._POLL_TIMEOUT:
             status: GenericApiReturn[GetMatchesStatusOutputBody] = (
                 self.api_request_returning(
-                    lambda: self._matching_status(function_ids)
+                    lambda: self._matching_status(start.data)
                 )
             )
             if not status.success:
@@ -354,7 +355,7 @@ class MatchingService(IThreadService):
         matches: List[FunctionMatch] = []
         if done:
             fetch: GenericApiReturn[GetMatchesOutputBody] = self.api_request_returning(
-                lambda: self._get_matches(function_ids)
+                lambda: self._get_matches(start.data)
             )
             if fetch.success:
                 matches = fetch.data.matches or []

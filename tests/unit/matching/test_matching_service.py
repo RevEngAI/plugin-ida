@@ -196,18 +196,29 @@ def test_perform_matching_ignores_results_per_function_for_multiple_functions(
     assert body.results_per_function == 1
 
 
-def test_perform_matching_debug_all_sets_system_and_user(service, core_api):
+@pytest.mark.parametrize(
+    "kwargs, debug, include_user_debug, debug_types",
+    [
+        ({}, None, None, None),
+        ({"debug": True}, True, False, ["SYSTEM"]),
+        ({"debug": True, "include_user_debug": True}, True, True, ["SYSTEM", "USER"]),
+        ({"include_user_debug": True}, True, True, ["SYSTEM", "USER"]),
+    ],
+)
+def test_perform_matching_sends_debug_filters(
+    service, core_api, kwargs, debug, include_user_debug, debug_types
+):
     core_api.get_functions_matching_status.return_value = _status()
     core_api.get_functions_matches.return_value = _matches([])
 
     list(
-        service.perform_matching(
-            [1], analysis_func_count=10, min_similarity=90, debug_all=True
-        )
+        service.perform_matching([1], analysis_func_count=10, min_similarity=90, **kwargs)
     )
 
-    body = core_api.start_functions_matching.call_args.args[0]
-    assert body.filters.debug_types == ["USER", "SYSTEM"]
+    filters = core_api.start_functions_matching.call_args.args[0].filters
+    assert filters.debug is debug
+    assert filters.include_user_debug is include_user_debug
+    assert filters.debug_types == debug_types
 
 
 def test_perform_matching_failed_status_yields_failure_summary(service, core_api):
@@ -257,3 +268,14 @@ def test_perform_matching_start_failure_yields_failure_summary(service, core_api
     assert isinstance(events[-1], SummaryEvent)
     assert events[-1].ok is False
     core_api.get_functions_matching_status.assert_not_called()
+
+
+def test_perform_matching_reads_the_started_run(service, core_api):
+    core_api.start_functions_matching.return_value = MagicMock(match_id="run-50")
+    core_api.get_functions_matching_status.return_value = _status()
+    core_api.get_functions_matches.return_value = _matches([_match(1)])
+
+    list(service.perform_matching([1], analysis_func_count=10, min_similarity=50))
+
+    core_api.get_functions_matching_status.assert_called_once_with(match_id="run-50")
+    core_api.get_functions_matches.assert_called_once_with(match_id="run-50")
