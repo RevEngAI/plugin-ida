@@ -63,7 +63,7 @@ def install_ghidra_primitives() -> int:
     errors = ida_typeinf.parse_decls(None, "".join(missing), None, 0)
     if errors:
         logger.warning(
-            f"RevEng.AI: {errors} error(s) declaring Ghidra primitive types; "
+            f"{errors} error(s) declaring Ghidra primitive types; "
             "some server types may not resolve"
         )
     return len(missing)
@@ -214,7 +214,7 @@ class ImportDataTypes:
             chunk = prototypes[start:start + APPLY_CHUNK_SIZE]
             failed |= self._apply_chunk(chunk, matched_function_mapping)
             logger.info(
-                f"RevEng.AI: applied data types to {min(start + APPLY_CHUNK_SIZE, total)}/{total} functions"
+                f"applied data types to {min(start + APPLY_CHUNK_SIZE, total)}/{total} functions"
             )
 
         return failed
@@ -224,7 +224,7 @@ class ImportDataTypes:
     def _install_primitives() -> None:
         declared = install_ghidra_primitives()
         if declared:
-            logger.info(f"RevEng.AI: declared {declared} Ghidra primitive type(s)")
+            logger.info(f"declared {declared} Ghidra primitive type(s)")
 
     @staticmethod
     def _prototype(item: dict, resolver: _TypeResolver) -> Optional[_Prototype]:
@@ -270,7 +270,7 @@ class ImportDataTypes:
             try:
                 self.apply_dependency(artifact)
             except Exception as e:
-                logger.warning(f"RevEng.AI: skipped dependency {name!r}: {e!r}")
+                logger.warning(f"skipped dependency {name!r}: {e!r}")
 
     def apply_dependency(self, artifact: Any) -> None:
         if self.deci is None:
@@ -304,7 +304,7 @@ class ImportDataTypes:
                     failed.add(proto.function_id)
             except Exception as e:
                 logger.warning(
-                    f"RevEng.AI: skipped data types for function {proto.function_id}: {e!r}"
+                    f"skipped data types for function {proto.function_id}: {e!r}"
                 )
                 failed.add(proto.function_id)
 
