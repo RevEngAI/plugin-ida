@@ -140,13 +140,15 @@ class MatchingDialog(DialogBase):
 
         # ----------------- Cancel Buttons -----------------
         self.ui.cancelButton.clicked.connect(self.close)
-        self.ui.cancelButton1.clicked.connect(self.close)
+        self.ui.cancelButton1.clicked.connect(self.show_select_page)
 
         # ----------------- Functions table -----------------
         self._valid_functions: list[ValidFunction] = valid_functions
         if len(self._valid_functions) == 1:
             self.single_function_id = self._valid_functions[0].function_id
-        self._selected_functions: set = set()  # Set of function IDs
+        self.ui.lblMatches.setVisible(self.single_function_id is not None)
+        self.ui.spinMatches.setVisible(self.single_function_id is not None)
+        self._selected_functions: set[int] = self._all_function_ids()
         self._initFunctionTable()
         self._update_functions_table()
 
@@ -691,8 +693,8 @@ class MatchingDialog(DialogBase):
             min_similarity: int,
             binary_ids: Optional[List[int]] = None,
             collection_ids: Optional[List[int]] = None,
-            user_debug_only: bool = False,
-            debug_all: bool = False,
+            debug: bool = False,
+            include_user_debug: bool = False,
         """
 
         gen_kwargs = dict(
@@ -701,8 +703,9 @@ class MatchingDialog(DialogBase):
             min_similarity=self.ui.spinConfidence.value(),
             binary_ids=list(self._selected_binaries.keys()) or None,
             collection_ids=list(self._selected_collections.keys()) or None,
-            user_debug_only=True if self.ui.chkUserDebugSymbols.isChecked() else None,
-            debug_all=True if self.ui.chkDebugSymbols.isChecked() else None,
+            debug=True if self.ui.chkDebugSymbols.isChecked() else None,
+            include_user_debug=True if self.ui.chkUserDebugSymbols.isChecked() else None,
+            results_per_function=self.ui.spinMatches.value(),
         )
 
         logger.debug(f"[AnnDialog] Starting function matching with args: {gen_kwargs}")
@@ -810,15 +813,20 @@ class MatchingDialog(DialogBase):
     # Reset methods
     # =====================================================================
 
+    def _all_function_ids(self) -> set[int]:
+        return {f.function_id for f in self._valid_functions}
+
     def reset_all(self):
-        self.function_update_state(check_all=False)
+        self._selected_functions = self._all_function_ids()
         self.matching_results = None
         self._selected_collections = {}
         self._selected_binaries = {}
         self.ui.searchFunctions.clear()
+        self._update_functions_table()
         self.ui.editCollections.clear()
         self.ui.editBinaries.clear()
         self.ui.spinConfidence.setValue(85)
+        self.ui.spinMatches.setValue(10)
         self.ui.chkDebugSymbols.setChecked(False)
         self.ui.chkUserDebugSymbols.setChecked(False)
         self.show_select_page()

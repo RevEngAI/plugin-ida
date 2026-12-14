@@ -99,7 +99,7 @@ def build_function_boundary(
 def build_symbols(base_address: int, funcs: list[FunctionBoundary]) -> Symbols:
     if len(funcs) > MAX_FUNCTION_BOUNDARIES:
         logger.warning(
-            f"RevEng.AI: Truncating function boundaries from {len(funcs)} to "
+            f"Truncating function boundaries from {len(funcs)} to "
             f"{MAX_FUNCTION_BOUNDARIES}"
         )
         funcs = funcs[:MAX_FUNCTION_BOUNDARIES]
@@ -138,7 +138,7 @@ def collect_symbols_from_ida(inclusive_end: bool = False) -> Symbols | None:
 
     if skipped:
         logger.warning(
-            f"RevEng.AI: Skipped {skipped} function boundaries with an empty name "
+            f"Skipped {skipped} function boundaries with an empty name "
             "or a negative address"
         )
 

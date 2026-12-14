@@ -94,7 +94,7 @@ class RenameService(IThreadService):
                 try:
                     total_errors = self._rename_function(function_list=function_list)
                 except Exception as e:
-                    logger.error(f"RevEng.AI: failed to rename functions: {e}")
+                    logger.error(f"failed to rename functions: {e}")
                     total_errors = len(function_list)
                 if total_errors == 0:
                     break
@@ -183,14 +183,14 @@ class RenameService(IThreadService):
                 )
             except ApiException as e:
                 logger.error(
-                    f"RevEng.AI: failed to rename {len(function_rename_list)} function(s) "
+                    f"failed to rename {len(function_rename_list)} function(s) "
                     f"remotely: HTTP {e.status} {e.reason}"
                 )
                 return RemoteRenameOutcome(
                     status=False, server_error=bool(e.status and e.status >= 500)
                 )
             except Exception as e:
-                logger.error(f"RevEng.AI: failed to rename functions remotely: {e}")
+                logger.error(f"failed to rename functions remotely: {e}")
                 return RemoteRenameOutcome(status=False)
 
             return RemoteRenameOutcome(
@@ -207,7 +207,7 @@ class RenameService(IThreadService):
                 continue
             if getattr(outcome, "server_error", False):
                 logger.error(
-                    f"RevEng.AI: abandoning the push of {len(renames) - pushed} name(s); "
+                    f"abandoning the push of {len(renames) - pushed} name(s); "
                     "the platform failed to process the request"
                 )
                 break
@@ -230,7 +230,7 @@ class RenameService(IThreadService):
                         canonicalize_names_input_body=CanonicalizeNamesInputBody(names=chunk)
                     )
             except Exception as e:
-                logger.error(f"RevEng.AI: failed to canonicalize names: {e}")
+                logger.error(f"failed to canonicalize names: {e}")
                 continue
 
             for result in (out.results or []):
