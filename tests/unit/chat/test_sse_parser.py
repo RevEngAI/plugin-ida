@@ -220,6 +220,7 @@ def test_the_numeric_table_matches_the_persisted_backend_enum():
         18: "USER_ANSWERED",
         19: "TOOL_CALL_PROGRESS",
         20: "AGENT_RUN_UPDATE",
+        22: "TOOL_CONFIRMATION_ANSWERED",
     }
 
 
