@@ -809,7 +809,7 @@ requires-dist = [
     { name = "loguru", specifier = ">=0.7" },
     { name = "pydantic" },
     { name = "requests", specifier = ">=2.32" },
-    { name = "revengai", specifier = ">=5.0.0" },
+    { name = "revengai", specifier = ">=5.1.0" },
 ]
 
 [package.metadata.requires-dev]
@@ -844,7 +844,7 @@ wheels = [
 
 [[package]]
 name = "revengai"
-version = "5.0.0"
+version = "5.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "lazy-imports" },
@@ -853,9 +853,9 @@ dependencies = [
     { name = "typing-extensions" },
     { name = "urllib3" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/28/6b/d5356cbf35b0435060d64f60efdc19b62a3e6009aa8a1254d886a6ee5ff6/revengai-5.0.0.tar.gz", hash = "sha256:6dd221ddc78b8711b3ae76f02af444efe80a167b4f0601b2e2ffab06fe2a821e", size = 700417, upload-time = "2026-12-14T13:12:12.551Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/44/db/5f507961aeda8d3dff060c2843d4e844b3eb334ee7a4272923f3a952e25f/revengai-5.1.0.tar.gz", hash = "sha256:1ed09abe41d4fa21a1529cd2140af31b24354b9656ae040266390299ea106151", size = 725029, upload-time = "2026-12-29T14:31:47.749Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/14/0e/65e759cdd002ca1b454907832563a926800a08e74c8e3cf60f53ff82b0b7/revengai-5.0.0-py3-none-any.whl", hash = "sha256:49950f63d80df1d128b1c7cc7e98579a368b78698e9c384a9c4e78ebd50579c9", size = 1789625, upload-time = "2026-12-14T13:12:11.054Z" },
+    { url = "https://files.pythonhosted.org/packages/75/c4/1f3102541c9075878205a4bf7b1c3ea780bc1f1339ac6404b2015a15bdbd/revengai-5.1.0-py3-none-any.whl", hash = "sha256:6a17de1c1a696db2f363aacdc7045c50972fcc9d8d2620479d4d23ac36f16a67", size = 1872260, upload-time = "2026-12-29T14:31:46.499Z" },
 ]
 
 [[package]]

@@ -31,6 +31,7 @@ EVENT_TYPE_NAMES: dict[int, str] = {
     18: "USER_ANSWERED",
     19: "TOOL_CALL_PROGRESS",
     20: "AGENT_RUN_UPDATE",
+    22: "TOOL_CONFIRMATION_ANSWERED",
 }
 
 TERMINAL_EVENTS: frozenset[str] = frozenset(
